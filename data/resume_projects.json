@@ -1,0 +1,141 @@
+{
+  "profile": {
+    "name": "黄健文",
+    "title": "AI 算法工程师",
+    "location": "广东江门",
+    "education": "广东技术师范大学 · 网络工程本科",
+    "summary": "专注数字人、AIGC 视频、RAG/Agent、计算机视觉与模型部署，覆盖从数据标注、模型训练、量化加速、服务化到高并发落地的完整工程链路。",
+    "contact_note": "公网展示版默认隐藏完整电话与邮箱，保留项目能力展示。"
+  },
+  "skills": [
+    "Python / Shell / Linux / Docker",
+    "PyTorch / TensorFlow / ModelScope / Hugging Face",
+    "YOLO / SSD / DeepSort / SlowFast / C3D / OpenPose",
+    "RAG / LlamaIndex / LangChain / LangGraph / Agent",
+    "LoRA 微调 / vLLM 量化部署 / TensorRT / OpenVINO / NCNN",
+    "Stable Diffusion / ComfyUI / Wan / LTX / Kling / Seedance",
+    "3D 数字人 / UE5 / MetaHuman / Audio2Face",
+    "ASR / TTS / Voice Clone / MuseTalk / Wav2Lip / ER-NeRF"
+  ],
+  "metrics": [
+    { "value": "7+", "label": "AI 工程年限" },
+    { "value": "5", "label": "核心项目沉淀" },
+    { "value": "5x", "label": "并发承载提升案例" },
+    { "value": "30%", "label": "TTS 链路耗时优化" }
+  ],
+  "projects": [
+    {
+      "id": "bdsd-ai-4",
+      "name": "山水智境 4.0 · AIGC 与数字人能力",
+      "period": "2025.11 - 2026.05",
+      "company": "广州山水比德设计股份有限公司",
+      "role": "AI 算法工程师",
+      "tags": ["ComfyUI", "HeyGem", "InfiniTalk", "Wan", "LTX", "Voice Clone", "OpenClaw Skills"],
+      "overview": "山水智境是服务设计师的 AI 智能平台，核心能力包括文生/图生设计图、2D 转 3D、数字人、文/图生视频、无限画布等。个人负责平台部分算法与后端服务，将 ComfyUI 工作流以 API 方式接入 BDSD 前端，并把高频能力封装为可被飞书、企微等工具调用的 OpenClaw Skills。",
+      "responsibilities": [
+        "主导实现数字人能力：上传视频与音频/文字后自动替换人物口型，支持访谈类宣传视频生产。",
+        "实现图片数字人与自然语言指导画面生成，覆盖 InfiniTalk、LTX2.3 等链路。",
+        "搭建语音克隆方案，覆盖 VoxCPM2 LoRA、LongCat-AudioDiT、OmniVoice、IndexTTS2、Qwen3TTS 等模型。",
+        "开发文/图生视频能力，结合 Wan、LTX 等开源模型与 Seedance、Kling 等闭源 API，配合剪辑团队产出商用宣传片段。",
+        "将后台服务封装为 OpenClaw Skills，使简单任务可通过飞书、企微等 Agent 入口随时生成。"
+      ],
+      "challenges": [
+        "InfiniTalk 显存占用高、生成耗时长：采用量化模型、Light2X 采样器、分辨率策略等组合降低资源压力。",
+        "LTX2.3 人脸一致性与画面稳定性不足：训练人物 LoRA，用 distilled 模型减少字幕问题，并用 VBVR 优化动作流畅度。",
+        "提示词遵从性不足：引入 Prompt Relay 增强提示词执行稳定性。",
+        "语音克隆情感与断句不稳定：选用 VoxCPM2 LoRA 训练并参考单句音频进行高质量克隆，确保音色与语调一致。",
+        "开源视频模型部分镜头商用效果不足：组合 Seedance2.0 等付费 API 兜底高要求画面。"
+      ],
+      "impact": "降低真人出镜与重复拍摄成本，让设计与宣传团队可以在一个平台内完成数字人口播、视频生成、语音克隆和自动化任务调用。"
+    },
+    {
+      "id": "cloud-digital-human",
+      "name": "云网数字人 · 智能交互与实时推流平台",
+      "period": "2024.07 - 2025.09",
+      "company": "凯通科技股份有限公司",
+      "role": "算法工程师",
+      "tags": ["RAG", "LlamaIndex", "LangGraph", "LoRA", "vLLM", "MuseTalk", "Wav2Lip", "VITS"],
+      "overview": "基于 LLM 的数字人交互平台，支持企业知识库问答、形象定制、音色克隆、对口型生成、离线视频生产与低延迟实时推流，并将能力服务化推广到多客户场景。",
+      "responsibilities": [
+        "主导构建智能交互引擎，使用 LlamaIndex 搭建 RAG 企业知识库，提升专业问答准确性。",
+        "基于 LangGraph 设计任务调度 Agent，协调形象定制、TTS、voice-clone、对口型和字幕等模块。",
+        "针对业务术语和场景对基座模型进行 LoRA 微调，并使用 vLLM 完成量化部署。",
+        "打通图片/视频形象上传、音频音色克隆、Wav2Lip/MuseTalk/ER-NeRF 对口型生成的自动化流水线。",
+        "支撑离线视频生成与低延迟实时推流，并关注高并发稳定性。"
+      ],
+      "challenges": [
+        "LLM 与 TTS 串行链路延迟高：采用流式分块传输，将 LLM 输出分批送入 TTS，并用 vLLM 量化推理降低端到端耗时。",
+        "GPT-SoVITS 耗时偏高：切换 F5-TTS 方案，语音克隆耗时降低约 30%。",
+        "多用户离线视频生成拥堵：引入异步处理与多线程调度，并使用 GPU 版 FFmpeg 缓解编解码瓶颈。",
+        "资源竞争导致服务波动：优化任务队列与推理资源分配，并将并发承载能力提升约 5 倍。"
+      ],
+      "impact": "让数字人从单点生成能力升级为可面向客户交付的服务平台，兼顾知识问答、形象定制、音色克隆和实时交互。"
+    },
+    {
+      "id": "teaching-quality",
+      "name": "教学质量评估与数字人教师",
+      "period": "2023.06 - 2024.06",
+      "company": "深圳优卓教育科技有限公司",
+      "role": "算法工程师",
+      "tags": ["YOLO", "DeepFace", "Dlib", "DeepSort", "SlowFast", "TensorRT", "CVAT"],
+      "overview": "面向线上与线下教学场景，识别老师表情愉悦度、教学手势、学生参与活跃度和课堂行为，形成教学质量分析与改善建议；同时结合语音克隆与数字人技术生成线上虚拟教师。",
+      "responsibilities": [
+        "制定数据采集与标注标准，使用 CVAT 完成关键目标与行为标注。",
+        "针对线上老师进行人脸表情愉悦度分析，结合 Dlib、DeepFace 等工具统计教学状态。",
+        "使用 YOLO 检测教学过程中的手势与关键动作，并作为质量评估依据。",
+        "针对线下教室视频流，使用 YOLO + DeepSort + SlowFast 进行师生行为检测与分析。",
+        "结合教育大语言模型、语音克隆和数字人技术生成虚拟教师内容。"
+      ],
+      "challenges": [
+        "单帧检测难以准确判断教学行为：升级为目标检测、目标追踪和时空动作识别组合方案。",
+        "课堂人数多导致推理耗时上升：将模型转换为 TensorRT engine 并进行量化加速。",
+        "跨线上线下场景差异明显：按场景拆分数据标准与模型策略，减少泛化误差。"
+      ],
+      "impact": "把课堂观察从主观记录变成可量化分析，帮助教学管理者快速定位参与度、手势互动和课堂行为问题。"
+    },
+    {
+      "id": "lab-scoring",
+      "name": "理化生实验评分与辅助教学系统",
+      "period": "2021.03 - 2023.06",
+      "company": "广州长鹏光电科技有限公司",
+      "role": "算法工程师",
+      "tags": ["YOLOv5", "CVAT", "TorchScript", "Model Pruning", "MindSpore Certification"],
+      "overview": "面向理化生实验教学场景，用 AI 智能打分辅助并逐步替代人工评分，研究并训练物体检测算法，支撑实验步骤识别、器材状态判断与智能赋分，并取得华为昇思等企业方案认证。",
+      "responsibilities": [
+        "根据实验评分业务需求定制算法方案，收集数据并制定标注标准。",
+        "使用 CVAT 完成实验器材、操作动作和关键状态标注。",
+        "基于 YOLOv5 训练检测模型，完成调参、裁剪和 TorchScript 模型转换。",
+        "与应用团队对接模型调用、结果输出和评分逻辑，并根据线上问题持续调整。",
+        "跟进最新算法方向，探索 AI 在教学辅助系统中的更多应用。"
+      ],
+      "challenges": [
+        "大小物体数据分布不均，小物体检测效果影响评分准确性：将大物体与小物体检测拆分，使用小检测模型在大物体区域内二次检测。",
+        "实验步骤逻辑依赖目标组合关系：在原图上融合多模型结果，统一输出供评分逻辑判定。",
+        "部署端性能受限：通过模型裁剪与格式转换降低推理压力。"
+      ],
+      "impact": "将实验评分从人工经验判断推进到可追踪、可复核的 AI 辅助评分流程，提高评分效率与一致性。"
+    },
+    {
+      "id": "exam-proctoring",
+      "name": "AI 智慧巡考系统",
+      "period": "2018.07 - 2021.03",
+      "company": "广州像素数据技术股份有限公司",
+      "role": "算法工程师",
+      "tags": ["YOLOv3", "SSD", "OpenPose", "C3D", "OpenCV", "NCNN", "OpenVINO", "TensorRT"],
+      "overview": "为保证考试公平性，系统支持实时查看考生人数、异常行为检测与报警提醒，缓解监考人手不足与违规难以及时发现的问题。",
+      "responsibilities": [
+        "参与项目立项并确立算法实施方案，制定数据集与标注标准。",
+        "与标注团队协作完成人头、人体、异常行为等关键数据标注。",
+        "基于 YOLOv3、SSD 和 OpenPose 等网络定制检测与动作识别模型。",
+        "使用 C3D 对视频动作进行时序分割，并持续迭代训练与参数对比。",
+        "根据部署需求转换模型，输出 NCNN、OpenVINO、TensorRT 等多推理框架格式。"
+      ],
+      "challenges": [
+        "固定摄像头下远端考生人头人体特征不明显：引入更多公开人头人体数据预训练，再结合实际考场数据训练以提升 mAP。",
+        "异常行为样本占比低、遮挡严重：优化检测动作定义，调整摄像头角度，并采用多路摄像头采集与分析策略。",
+        "精度与速度需要平衡：持续对候选模型检测指标与推理速度做对比，选择满足实时场景的模型。"
+      ],
+      "impact": "形成考试场景下可实时预警的视觉算法系统，为监考管理提供更稳定的技术辅助。"
+    }
+  ]
+}
