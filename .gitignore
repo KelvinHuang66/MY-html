@@ -10,9 +10,6 @@ server.runtime.log
 public_url.txt
 ngrok.yml
 publish_*.py
-serveo_daemon.py
-start_public.ps1
-start_serveo_public.py
 
 .DS_Store
 Thumbs.db
