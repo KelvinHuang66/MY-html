@@ -186,11 +186,9 @@ def build_html(data: dict, project_images: list[str]) -> str:
     .brand-mark {{ width: 28px; height: 28px; border-radius: 7px; background: conic-gradient(from 160deg, var(--teal), var(--leaf), var(--gold), var(--plum), var(--teal)); }}
     .links {{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 18px; font-size: 13px; color: #40505d; }}
     .hero {{
-      min-height: 86vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(320px, .78fr);
+      min-height: 72vh;
+      display: flex;
       align-items: center;
-      gap: clamp(26px, 5vw, 78px);
       padding: 74px clamp(20px, 5vw, 72px) 58px;
       background:
         linear-gradient(135deg, rgba(31,122,140,.10), rgba(42,157,143,.05) 42%, rgba(209,122,34,.09)),
@@ -203,18 +201,6 @@ def build_html(data: dict, project_images: list[str]) -> str:
     .hero-actions {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }}
     .button {{ display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 800; }}
     .button.primary {{ background: var(--teal); color: #fff; border-color: var(--teal); }}
-    .hero-visual {{
-      min-height: 0;
-      aspect-ratio: 1280 / 780;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f1f8f7;
-      box-shadow: var(--shadow);
-      position: relative;
-    }}
-    .hero-visual img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
-    .visual-caption {{ position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 14px 16px; border-radius: 8px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); color: #32414c; font-size: 14px; }}
     section.band {{ padding: 72px clamp(20px, 5vw, 72px); }}
     .wrap {{ width: min(1180px, 100%); margin: 0 auto; }}
     .section-head {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: 32px; align-items: end; margin-bottom: 30px; }}
@@ -247,10 +233,9 @@ def build_html(data: dict, project_images: list[str]) -> str:
     .video-notes {{ color: var(--muted); }}
     .footer {{ padding: 42px clamp(20px, 5vw, 72px); color: #5f6b73; border-top: 1px solid var(--line); background: #ffffff; }}
     @media (max-width: 980px) {{
-      .hero, .project, .video-panel, .section-head {{ grid-template-columns: 1fr; }}
+      .project, .video-panel, .section-head {{ grid-template-columns: 1fr; }}
       .metrics {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .links {{ display: none; }}
-      .hero-visual {{ width: min(620px, 100%); margin: 0 auto; }}
     }}
     @media (max-width: 680px) {{
       .hero {{ padding-top: 48px; }}
@@ -275,10 +260,6 @@ def build_html(data: dict, project_images: list[str]) -> str:
         <a class="button" href="#video">观看能力短片</a>
       </div>
     </div>
-    <figure class="hero-visual">
-      <img src="{esc(project_images[0])}" alt="山水智境 4.0 项目视觉图">
-      <figcaption class="visual-caption">覆盖 ComfyUI 工作流、数字人、语音克隆、文/图生视频、Agent 调用与服务化部署。</figcaption>
-    </figure>
   </header>
 
   <main>
@@ -306,14 +287,11 @@ def build_html(data: dict, project_images: list[str]) -> str:
       <div class="wrap">
         <div class="section-head">
           <h2>项目能力短片</h2>
-          <p class="lead">页面使用本地演示视频展示“知识库、Agent、语音、对口型、视频生成、部署”的项目链路。</p>
         </div>
         <div class="video-panel">
-          <video id="portfolio-video" controls muted playsinline poster="{esc(project_images[1])}" src="assets/demo.mp4"></video>
+          <video id="portfolio-video" controls muted playsinline preload="metadata" src="assets/demo.mp4"></video>
           <div class="video-notes">
-            <h3>视频内容结构</h3>
-            <p>这段短片来自本地 assets/demo.mp4，可随静态网页一起部署展示，避免依赖浏览器端录制或外链资源。</p>
-            <div class="tags"><span>RAG</span><span>Agent</span><span>TTS</span><span>Digital Human</span><span>Deployment</span></div>
+            <div class="tags"><span>RAG</span><span>Agent</span><span>TTS</span><span>Digital Human</span><span>LLM</span></div>
           </div>
         </div>
       </div>
@@ -323,7 +301,6 @@ def build_html(data: dict, project_images: list[str]) -> str:
       <div class="wrap">
         <div class="section-head">
           <h2>项目经验</h2>
-          <p class="lead">按简历原始项目拆解为项目背景、职责、技术栈、难点解法与价值结果，便于面试官快速抓住贡献边界。</p>
         </div>
         <div class="timeline">{project_html}</div>
       </div>

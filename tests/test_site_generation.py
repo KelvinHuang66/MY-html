@@ -29,9 +29,10 @@ class PortfolioGenerationTests(unittest.TestCase):
     def test_page_contains_text_images_and_video(self) -> None:
         self.assertIn("<video id=\"portfolio-video\"", self.html)
         self.assertIn('src="assets/demo.mp4"', self.html)
+        self.assertNotIn('poster="assets/cloud-digital-human.png"', self.html)
         self.assertTrue((ROOT / "assets" / "demo.mp4").exists())
         self.assertIn("项目经验", self.html)
-        self.assertGreaterEqual(self.html.count("<img src=\"assets/"), 6)
+        self.assertEqual(self.html.count("<img src=\"assets/"), 5)
         for project in self.data["projects"]:
             self.assertIn(project["name"], self.html)
             image_path = ROOT / "assets" / f"{project['id']}.png"
