@@ -7,7 +7,7 @@
 推荐先运行测试，再启动本地服务：
 
 ```powershell
-Set-Location "C:\Users\18813\Desktop\数字人展示"
+Set-Location "C:\Users\18813\Desktop\my-html"
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\run_local.ps1
 ```
