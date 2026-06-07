@@ -166,13 +166,13 @@
       <div class="wrap">
         <div class="section-head">
           <h2>项目能力短片</h2>
-          <p class="lead">页面会在浏览器中自动生成一段 WebM 视频，用动态图层展示“知识库、Agent、语音、对口型、视频生成、部署”的项目链路。</p>
+          <p class="lead">页面使用本地演示视频展示“知识库、Agent、语音、对口型、视频生成、部署”的项目链路。</p>
         </div>
         <div class="video-panel">
-          <video id="portfolio-video" controls muted playsinline poster="assets/cloud-digital-human.png"></video>
+          <video id="portfolio-video" controls muted playsinline poster="assets/cloud-digital-human.png" src="assets/demo.mp4"></video>
           <div class="video-notes">
             <h3>视频内容结构</h3>
-            <p>这段短片不是外链占位，而是页面加载后由 Canvas 动画录制为视频流并回填到 video 标签中，适合随网页一起部署展示。</p>
+            <p>这段短片来自本地 assets/demo.mp4，可随静态网页一起部署展示，避免依赖浏览器端录制或外链资源。</p>
             <div class="tags"><span>RAG</span><span>Agent</span><span>TTS</span><span>Digital Human</span><span>Deployment</span></div>
           </div>
         </div>
@@ -317,90 +317,5 @@
   <footer class="footer">
     <div class="wrap">© 2026 黄健文 · 由简历内容生成的公网作品集展示页。</div>
   </footer>
-
-  <script>
-    async function buildPortfolioVideo() {
-      const video = document.getElementById('portfolio-video');
-      if (!video || !('MediaRecorder' in window)) return;
-      const canvas = document.createElement('canvas');
-      canvas.width = 1280;
-      canvas.height = 720;
-      const ctx = canvas.getContext('2d');
-      const stages = ['RAG 知识库', 'Agent 调度', 'TTS/克隆', '对口型', '视频生成', '部署推流'];
-      const colors = ['#1f7a8c', '#2a9d8f', '#6a994e', '#d17a22', '#7a5c99', '#456990'];
-      let frame = 0;
-      const chunks = [];
-      const stream = canvas.captureStream(24);
-      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      recorder.ondataavailable = event => event.data.size && chunks.push(event.data);
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        video.src = URL.createObjectURL(blob);
-        video.load();
-      };
-      function draw() {
-        const t = frame / 24;
-        ctx.fillStyle = '#f6faf9';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        const gradient = ctx.createLinearGradient(0, 0, 1280, 720);
-        gradient.addColorStop(0, 'rgba(31,122,140,.20)');
-        gradient.addColorStop(.52, 'rgba(42,157,143,.10)');
-        gradient.addColorStop(1, 'rgba(209,122,34,.18)');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, 1280, 720);
-        ctx.fillStyle = '#18232f';
-        ctx.font = '700 54px Microsoft YaHei, sans-serif';
-        ctx.fillText('AI 数字人项目链路', 86, 105);
-        ctx.font = '28px Microsoft YaHei, sans-serif';
-        ctx.fillStyle = '#5f6b73';
-        ctx.fillText('从知识检索到视频生成，再到服务化部署', 90, 152);
-        stages.forEach((stage, i) => {
-          const x = 90 + i * 190;
-          const y = 320 + Math.sin(t * 1.4 + i) * 18;
-          ctx.fillStyle = 'rgba(255,255,255,.88)';
-          ctx.strokeStyle = '#d4e3df';
-          ctx.lineWidth = 3;
-          roundRect(ctx, x, y, 148, 102, 18);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = colors[i];
-          ctx.beginPath();
-          ctx.arc(x + 74, y + 35, 22 + Math.sin(t * 2 + i) * 4, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#18232f';
-          ctx.font = '22px Microsoft YaHei, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(stage, x + 74, y + 78);
-          ctx.textAlign = 'left';
-          if (i < stages.length - 1) {
-            ctx.strokeStyle = colors[i];
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            ctx.moveTo(x + 158, y + 51);
-            ctx.lineTo(x + 184, y + 51);
-            ctx.stroke();
-          }
-        });
-        ctx.fillStyle = '#1f7a8c';
-        ctx.font = '700 30px Microsoft YaHei, sans-serif';
-        ctx.fillText('RAG / LangGraph / LoRA / vLLM / MuseTalk / ComfyUI', 90, 620);
-        frame += 1;
-        if (frame < 120) requestAnimationFrame(draw);
-        else recorder.stop();
-      }
-      function roundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-      recorder.start();
-      draw();
-    }
-    window.addEventListener('load', buildPortfolioVideo);
-  </script>
 </body>
 </html>
