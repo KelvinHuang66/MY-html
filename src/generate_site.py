@@ -103,11 +103,35 @@ def bullet_list(items: list[str]) -> str:
     return "".join(f"<li>{esc(item)}</li>" for item in items)
 
 
+def project_extra_images(project: dict) -> list[str]:
+    if project["id"] == "bdsd-ai-4":
+        return ["assets/2.png", "assets/3.jpg", "assets/80.png"]
+    if project["id"] == "cloud-digital-human":
+        return ["assets/kt.jpg"]
+    if project["id"] == "teaching-quality":
+        return ["assets/00.jpg", "assets/0.jpg"]
+    if project["id"] == "lab-scoring":
+        return ["assets/cp1.png", "assets/cp2.png"]
+    if project["id"] == "exam-proctoring":
+        return ["assets/xs0.png", "assets/xs1.png"]
+    return []
+
+
 def project_card(project: dict, image: str, index: int) -> str:
+    extra_images = project_extra_images(project)
+    gallery = ""
+    if extra_images:
+        gallery_items = "".join(
+            f'<img src="{esc(extra)}" alt="{esc(project["name"])} 补充截图" loading="lazy">'
+            for extra in extra_images
+        )
+        gallery = f'<div class="project-gallery">{gallery_items}</div>'
+
     return f"""
       <article class="project" id="{esc(project['id'])}">
         <div class="project-media">
           <img src="{esc(image)}" alt="{esc(project['name'])} 项目流程视觉图" loading="lazy">
+          {gallery}
         </div>
         <div class="project-body">
           <div class="project-kicker">项目 {index + 1:02d} · {esc(project['period'])}</div>
@@ -214,8 +238,10 @@ def build_html(data: dict, project_images: list[str]) -> str:
     .skills li {{ padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }}
     .timeline {{ display: grid; gap: 28px; }}
     .project {{ display: grid; grid-template-columns: minmax(320px, .82fr) minmax(0, 1fr); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }}
-    .project-media {{ display: grid; align-items: start; background: #eef7f6; padding: 14px; }}
-    .project-media img {{ width: 100%; height: auto; aspect-ratio: 1280 / 780; object-fit: contain; display: block; border-radius: 7px; background: #f6faf9; }}
+    .project-media {{ display: grid; gap: 12px; align-content: start; background: #eef7f6; padding: 14px; }}
+    .project-media > img {{ width: 100%; height: auto; aspect-ratio: 1280 / 780; object-fit: contain; display: block; border-radius: 7px; background: #f6faf9; }}
+    .project-gallery {{ display: grid; gap: 12px; }}
+    .project-gallery img {{ width: 100%; height: auto; aspect-ratio: 1280 / 780; object-fit: contain; display: block; border-radius: 7px; background: #f6faf9; border: 1px solid rgba(31,122,140,.16); }}
     .project-body {{ padding: clamp(24px, 4vw, 42px); }}
     .project-kicker {{ color: var(--teal); font-size: 14px; font-weight: 900; }}
     h3 {{ margin: 8px 0 8px; font-size: clamp(25px, 3vw, 38px); line-height: 1.2; }}

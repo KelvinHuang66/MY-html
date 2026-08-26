@@ -32,7 +32,10 @@ class PortfolioGenerationTests(unittest.TestCase):
         self.assertNotIn('poster="assets/cloud-digital-human.png"', self.html)
         self.assertTrue((ROOT / "assets" / "demo.mp4").exists())
         self.assertIn("项目经验", self.html)
-        self.assertEqual(self.html.count("<img src=\"assets/"), 5)
+        self.assertGreaterEqual(self.html.count("<img src=\"assets/"), 5)
+        for image_name in ["2.png", "3.jpg", "80.png", "kt.jpg", "00.jpg", "0.jpg", "cp1.png", "cp2.png", "xs0.png", "xs1.png"]:
+            self.assertIn(f'src="assets/{image_name}"', self.html)
+            self.assertTrue((ROOT / "assets" / image_name).exists())
         for project in self.data["projects"]:
             self.assertIn(project["name"], self.html)
             image_path = ROOT / "assets" / f"{project['id']}.png"
