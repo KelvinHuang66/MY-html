@@ -4,21 +4,21 @@
     "title": "AI 算法工程师",
     "location": "广东江门",
     "education": "广东技术师范大学 · 网络工程本科",
-    "summary": "专注数字人、AIGC 视频、RAG/Agent、计算机视觉与模型部署，覆盖从数据标注、模型训练、量化加速、服务化到高并发落地的完整工程链路。",
+    "summary": "拥有 8 年 AI 算法与应用开发经验，技术路线从计算机视觉、目标检测与模型部署，逐步延伸到数字人、TTS/语音克隆、AIGC 与多模态应用。",
     "contact_note": "公网展示版默认隐藏完整电话与邮箱，保留项目能力展示。"
   },
   "skills": [
-    "Python / Shell / Linux / Docker",
-    "PyTorch / TensorFlow / ModelScope / Hugging Face",
+    "Python / PyTorch / Linux / Docker / FastAPI",
+    "ComfyUI / Stable Diffusion / ModelScope / Hugging Face",
     "YOLO / SSD / DeepSort / SlowFast / C3D / OpenPose",
-    "RAG / LlamaIndex / LangChain / LangGraph / Agent",
-    "LoRA 微调 / vLLM 量化部署 / TensorRT / OpenVINO / NCNN",
-    "Stable Diffusion / ComfyUI / Wan / LTX / Kling / Seedance",
+    "RAG / LlamaIndex / LangGraph / LLM API / Agent",
+    "LoRA 微调 / vLLM 量化部署 / TensorRT / OpenVINO",
+    "Wan / LTX / Seedance / Kling / FFmpeg / GPU FFmpeg",
     "3D 数字人 / UE5 / MetaHuman / Audio2Face",
-    "ASR / TTS / Voice Clone / MuseTalk / Wav2Lip / ER-NeRF"
+    "TTS / Voice Clone / F5-TTS / MuseTalk / Wav2Lip / ER-NeRF"
   ],
   "metrics": [
-    { "value": "7+", "label": "AI 工程年限" },
+    { "value": "8", "label": "AI 工程年限" },
     { "value": "5", "label": "核心项目沉淀" },
     { "value": "5x", "label": "并发承载提升案例" },
     { "value": "30%", "label": "TTS 链路耗时优化" }
@@ -51,40 +51,62 @@
     {
       "id": "cloud-digital-human",
       "name": "云网数字人 · 智能交互与实时推流平台",
-      "period": "2024.07 - 2025.09",
+      "period": "2024.07 - 2025.10",
       "company": "凯通科技股份有限公司",
       "role": "算法工程师",
       "tags": ["RAG", "LlamaIndex", "LangGraph", "LoRA", "vLLM", "MuseTalk", "Wav2Lip", "VITS"],
-      "overview": "基于 LLM 的数字人交互平台，支持企业知识库问答、形象定制、音色克隆、对口型生成、离线视频生产与低延迟实时推流，并将能力服务化推广到多客户场景。",
+      "overview": "面向企业客户的数字人平台，支持形象定制、语音克隆、离线视频生成及实时数字人交互，并接入大语言模型与企业知识问答能力。",
       "responsibilities": [
-        "主导构建智能交互引擎，使用 LlamaIndex 搭建 RAG 企业知识库，提升专业问答准确性。",
-        "基于 LangGraph 设计任务调度 Agent，协调形象定制、TTS、voice-clone、对口型和字幕等模块。",
-        "针对业务术语和场景对基座模型进行 LoRA 微调，并使用 vLLM 完成量化部署。",
-        "打通图片/视频形象上传、音频音色克隆、Wav2Lip/MuseTalk/ER-NeRF 对口型生成的自动化流水线。",
-        "支撑离线视频生成与低延迟实时推流，并关注高并发稳定性。"
+        "集成 Wav2Lip、MuseTalk、ER-NeRF 等对口型/数字人方案，完成形象处理、TTS、语音克隆、视频合成等模块开发与业务集成。",
+        "对比不同 TTS/Voice Clone 开源方案，根据生成质量、推理速度及部署成本进行技术选型。",
+        "使用 FFmpeg/GPU FFmpeg 完成音视频处理，支撑离线视频与实时数字人相关业务。",
+        "将数字人及语音相关能力封装为服务接口，多任务场景使用异步处理改善任务阻塞和资源竞争。",
+        "项目中使用 LlamaIndex/LangGraph 等方案接入知识库问答与任务调度能力，重点负责方案部署、功能集成和业务接入。"
       ],
       "challenges": [
         "LLM 与 TTS 串行链路延迟高：采用流式分块传输，将 LLM 输出分批送入 TTS，并用 vLLM 量化推理降低端到端耗时。",
-        "GPT-SoVITS 耗时偏高：切换 F5-TTS 方案，语音克隆耗时降低约 30%。",
+        "TTS/Voice Clone 方案效果和速度差异明显：持续对比开源方案，并按质量、速度和部署成本选择落地链路。",
         "多用户离线视频生成拥堵：引入异步处理与多线程调度，并使用 GPU 版 FFmpeg 缓解编解码瓶颈。",
         "资源竞争导致服务波动：优化任务队列与推理资源分配，并将并发承载能力提升约 5 倍。"
       ],
       "impact": "让数字人从单点生成能力升级为可面向客户交付的服务平台，兼顾知识问答、形象定制、音色克隆和实时交互。"
     },
     {
-      "id": "teaching-quality",
-      "name": "教学质量评估与数字人教师",
-      "period": "2023.06 - 2024.06",
-      "company": "深圳优卓教育科技有限公司",
+      "id": "lab-scoring",
+      "name": "理化生实验评分与辅助教学系统",
+      "period": "2021.07 - 2024.06",
+      "company": "广州长鹏光电科技有限公司",
       "role": "算法工程师",
-      "tags": ["YOLO", "DeepFace", "Dlib", "DeepSort", "SlowFast", "TensorRT", "CVAT"],
-      "overview": "面向线上与线下教学场景，识别老师表情愉悦度、教学手势、学生参与活跃度和课堂行为，形成教学质量分析与改善建议；同时结合语音克隆与数字人技术生成线上虚拟教师。",
+      "tags": ["YOLO", "CVAT", "TorchScript", "Model Pruning", "Small Object Detection"],
+      "overview": "面向理化生实验过程的 AI 智能评分，使用目标检测识别实验器材和操作步骤，辅助传统人工评分。",
       "responsibilities": [
-        "制定数据采集与标注标准，使用 CVAT 完成关键目标与行为标注。",
-        "针对线上老师进行人脸表情愉悦度分析，结合 Dlib、DeepFace 等工具统计教学状态。",
-        "使用 YOLO 检测教学过程中的手势与关键动作，并作为质量评估依据。",
-        "针对线下教室视频流，使用 YOLO + DeepSort + SlowFast 进行师生行为检测与分析。",
-        "结合教育大语言模型、语音克隆和数字人技术生成虚拟教师内容。"
+        "负责实验场景目标检测方案落地，包括数据收集、标注规范制定、YOLO 模型训练与调参。",
+        "使用 CVAT 完成实验器材、操作动作和关键状态标注。",
+        "针对大小目标数据分布不均的问题，将大小目标分离，并在大目标检测结果基础上使用小模型二次检测。",
+        "根据部署环境进行模型裁剪、TorchScript 转换与性能测试。",
+        "与业务系统对接模型调用、结果输出和评分逻辑，并根据实际使用问题持续优化模型。"
+      ],
+      "challenges": [
+        "大小物体数据分布不均，小物体检测效果影响评分准确性：将大物体与小物体检测拆分，使用小检测模型在大物体区域内二次检测。",
+        "实验步骤逻辑依赖目标组合关系：在原图上融合多模型结果，统一输出供评分逻辑判定。",
+        "部署端性能受限：通过模型裁剪、TorchScript 转换和性能测试降低推理压力。"
+      ],
+      "impact": "将实验评分从人工经验判断推进到可追踪、可复核的 AI 辅助评分流程，提高评分效率与一致性。"
+    },
+    {
+      "id": "teaching-quality",
+      "name": "教学质量评估",
+      "period": "2018.07 - 2021.06",
+      "company": "广州像素数据技术股份有限公司",
+      "role": "算法工程师",
+      "tags": ["YOLO", "DeepSORT", "SlowFast", "TensorRT", "CVAT"],
+      "overview": "面向线上与线下教学场景，分析老师表情、手势、学生及老师课堂行为，为教学质量分析与评分提供依据。",
+      "responsibilities": [
+        "参与线上与线下教学场景的数据收集和标注规范制定。",
+        "使用 YOLO 训练教学场景目标检测模型，识别老师手势、课堂目标和关键行为。",
+        "使用 DeepSORT 进行目标跟踪，结合 SlowFast 进行时空动作识别。",
+        "针对多人线下教室视频流，分析学生及老师课堂行为，为教学质量分析提供依据。",
+        "根据部署环境进行 TensorRT 模型转换与推理加速。"
       ],
       "challenges": [
         "单帧检测难以准确判断教学行为：升级为目标检测、目标追踪和时空动作识别组合方案。",
@@ -94,31 +116,9 @@
       "impact": "把课堂观察从主观记录变成可量化分析，帮助教学管理者快速定位参与度、手势互动和课堂行为问题。"
     },
     {
-      "id": "lab-scoring",
-      "name": "理化生实验评分与辅助教学系统",
-      "period": "2021.03 - 2023.06",
-      "company": "广州长鹏光电科技有限公司",
-      "role": "算法工程师",
-      "tags": ["YOLOv5", "CVAT", "TorchScript", "Model Pruning", "MindSpore Certification"],
-      "overview": "面向理化生实验教学场景，用 AI 智能打分辅助并逐步替代人工评分，研究并训练物体检测算法，支撑实验步骤识别、器材状态判断与智能赋分，并取得华为昇思等企业方案认证。",
-      "responsibilities": [
-        "根据实验评分业务需求定制算法方案，收集数据并制定标注标准。",
-        "使用 CVAT 完成实验器材、操作动作和关键状态标注。",
-        "基于 YOLOv5 训练检测模型，完成调参、裁剪和 TorchScript 模型转换。",
-        "与应用团队对接模型调用、结果输出和评分逻辑，并根据线上问题持续调整。",
-        "跟进最新算法方向，探索 AI 在教学辅助系统中的更多应用。"
-      ],
-      "challenges": [
-        "大小物体数据分布不均，小物体检测效果影响评分准确性：将大物体与小物体检测拆分，使用小检测模型在大物体区域内二次检测。",
-        "实验步骤逻辑依赖目标组合关系：在原图上融合多模型结果，统一输出供评分逻辑判定。",
-        "部署端性能受限：通过模型裁剪与格式转换降低推理压力。"
-      ],
-      "impact": "将实验评分从人工经验判断推进到可追踪、可复核的 AI 辅助评分流程，提高评分效率与一致性。"
-    },
-    {
       "id": "exam-proctoring",
       "name": "AI 智慧巡考系统",
-      "period": "2018.07 - 2021.03",
+      "period": "2018.07 - 2021.06",
       "company": "广州像素数据技术股份有限公司",
       "role": "算法工程师",
       "tags": ["YOLOv3", "SSD", "OpenPose", "C3D", "OpenCV", "NCNN", "OpenVINO", "TensorRT"],

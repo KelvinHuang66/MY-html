@@ -109,7 +109,7 @@ def project_extra_images(project: dict) -> list[str]:
     if project["id"] == "cloud-digital-human":
         return ["assets/kt.jpg"]
     if project["id"] == "teaching-quality":
-        return ["assets/00.jpg", "assets/0.jpg"]
+        return ["assets/00.png", "assets/0.jpg"]
     if project["id"] == "lab-scoring":
         return ["assets/cp1.png", "assets/cp2.png"]
     if project["id"] == "exam-proctoring":

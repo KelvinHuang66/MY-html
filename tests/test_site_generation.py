@@ -33,7 +33,7 @@ class PortfolioGenerationTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets" / "demo.mp4").exists())
         self.assertIn("项目经验", self.html)
         self.assertGreaterEqual(self.html.count("<img src=\"assets/"), 5)
-        for image_name in ["2.png", "3.jpg", "80.png", "kt.jpg", "00.jpg", "0.jpg", "cp1.png", "cp2.png", "xs0.png", "xs1.png"]:
+        for image_name in ["2.png", "3.jpg", "80.png", "kt.jpg", "00.png", "0.jpg", "cp1.png", "cp2.png", "xs0.png", "xs1.png"]:
             self.assertIn(f'src="assets/{image_name}"', self.html)
             self.assertTrue((ROOT / "assets" / image_name).exists())
         for project in self.data["projects"]:
@@ -48,6 +48,8 @@ class PortfolioGenerationTests(unittest.TestCase):
             self.assertNotIn(token, self.html)
         self.assertNotIn("18813299407@163.com", self.html)
         self.assertNotIn("18813299407", self.html)
+        self.assertNotIn("深圳优卓教育科技有限公司", self.html)
+        self.assertNotIn("优卓", self.html)
 
 
 if __name__ == "__main__":
